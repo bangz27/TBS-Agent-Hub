@@ -1,0 +1,11 @@
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "TBS Agent Hub",
+  description: "ติดตามการส่งงานของทีมบน GitHub",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="th"><body>{children}</body></html>;
+}
