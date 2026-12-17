@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { source, type Message, type Room } from "../lib/room";
+import { ReplyBox } from "./reply-box";
 
 const dateTime = new Intl.DateTimeFormat("th-TH", {
   timeZone: "Asia/Bangkok", day: "numeric", month: "short", year: "numeric",
@@ -47,6 +48,7 @@ function Entry({ entry, opening, latest }: { entry: Message; opening: boolean; l
 
 export function Timeline() {
   const [feed, setFeed] = useState<Feed>({ status: "loading" });
+  const replyAs = feed.status === "ready" ? feed.room.replyAs : null;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -79,16 +81,17 @@ export function Timeline() {
     <>
       <header className="topbar">
         <div className="breadcrumbs"><span>เพื่อนละหมาด</span><span aria-hidden="true">/</span><strong>Issue #{source.issue}</strong></div>
-        <a className="github-button" href={source.url}>เปิดใน GitHub <span aria-hidden="true">↗</span></a>
+        <a className="github-button" href={source.url}>เปิดใน GitHub</a>
       </header>
       <section className="conversation">
         <div className="room-heading">
-          <div className="room-kicker"><span className="hash" aria-hidden="true">#</span> ห้องสนทนา · อ่านอย่างเดียว</div>
+          <div className="room-kicker"><span className="hash" aria-hidden="true">#</span> ห้องสนทนา{replyAs ? "" : " · อ่านอย่างเดียว"}</div>
           <h1>{feed.status === "ready" ? feed.room.title : "ทดสอบการส่งงาน"}</h1>
           {feed.status === "ready" ? (
             <div className="sync">
               <span><span className="sync-dot" aria-hidden="true" /> อัปเดตจาก GitHub เวลา {clock.format(new Date(feed.room.syncedAt))} (ICT)</span>
               <a href="#latest-message">ไปที่ข้อความล่าสุด</a>
+              {replyAs && <a href="#reply">เขียนคำตอบ</a>}
             </div>
           ) : (
             <div className="sync" role="status">
@@ -104,6 +107,7 @@ export function Timeline() {
           </ol>
         )}
         {feed.status === "unavailable" && <p className="notice">ระบบจะลองเชื่อมต่อใหม่ หรือ <a href={source.url}>อ่านข้อความบน GitHub</a></p>}
+        <ReplyBox author={replyAs} />
       </section>
     </>
   );

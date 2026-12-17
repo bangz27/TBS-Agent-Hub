@@ -5,6 +5,8 @@ export const source = {
   url: "https://github.com/bangz27/TBS-Agent-Hub/issues/2",
 } as const;
 
+export const maxReplyLength = 2_000;
+
 export type Message = {
   id: string;
   author: string | null;
@@ -18,4 +20,5 @@ export type Room = {
   title: string;
   syncedAt: string;
   messages: Message[];
+  replyAs: string | null;
 };

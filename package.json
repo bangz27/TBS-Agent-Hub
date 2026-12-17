@@ -9,6 +9,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "start:cloud-reply": "TBS_LOCAL_GITHUB_REPLY=1 next start --hostname 127.0.0.1 --port 3002",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {

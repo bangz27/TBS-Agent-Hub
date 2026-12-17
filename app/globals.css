@@ -164,6 +164,17 @@ h1 { margin: 11px 0 8px; font-size: clamp(22px, 3.1vw, 35px); line-height: 1.36;
 .markdown th { background: #f5f6fb; }
 .notice { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--muted); }
 
+.reply-box { margin-top: 20px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.reply-box label { display: block; font-weight: 750; }
+.reply-info { margin: 5px 0 12px; color: var(--muted); font-size: 13px; }
+.reply-box textarea { display: block; width: 100%; padding: 11px; border: 1px solid #bec4d7; border-radius: 8px; resize: vertical; font: inherit; color: var(--ink); }
+.reply-box textarea:focus-visible, .reply-box button:focus-visible { outline: 2px solid #7677ee; outline-offset: 3px; }
+.reply-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; padding-top: 10px; }
+.reply-count, .reply-status { color: var(--muted); font-size: 13px; }
+.reply-status:not(:empty) { margin-top: 9px; }
+.reply-box button { border: 0; border-radius: 8px; padding: 8px 14px; min-height: 40px; background: var(--accent); color: white; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.reply-box button:disabled { background: #e6e8f2; color: #535d72; cursor: default; }
+
 @media (max-width: 700px) {
   .workspace { grid-template-columns: minmax(0, 1fr); }
   .sidebar { position: static; height: auto; padding: 13px 16px; }
